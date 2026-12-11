@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentation Editor</title>
+    <script>
+      const configUrl =
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1'
+          ? '/admin/config.local.yml'
+          : '/admin/config.yml';
+      const configLink = document.createElement('link');
+      configLink.rel = 'cms-config-url';
+      configLink.href = configUrl;
+      document.head.appendChild(configLink);
+    </script>
+  </head>
+  <body>
+    <noscript>
+      JavaScript is required to use the documentation editor.
+    </noscript>
+    <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+backend:
+  name: github
+  repo: precision-sustainable-ag/docu-client
+  branch: main
+
+local_backend: true
+publish_mode: editorial_workflow
+
+media_folder: static/img/docs
+public_folder: /img/docs
+
+collections:
+  - name: user-manuals
+    label: User Manuals
+    label_singular: User Manual
+    description: Public-facing user manuals
+    folder: docs/user-manuals
+    create: true
+    slug: '{{slug}}'
+    format: frontmatter
+    extension: md
+    identifier_field: title
+    sortable_fields:
+      - title
+      - status
+      - review_date
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Description
+        name: description
+        widget: text
+        required: false
+      - label: Document owner
+        name: owner
+        widget: string
+        required: false
+      - label: Status
+        name: status
+        widget: select
+        options:
+          - Draft
+          - In review
+          - Published
+        default: Draft
+      - label: Review date
+        name: review_date
+        widget: datetime
+        required: false
+      - label: Sidebar position
+        name: sidebar_position
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+      - label: Video URL
+        name: video_url
+        widget: string
+        required: false
+        hint: Enter a YouTube URL. The public site renders it as an embedded video.
+      - label: Content
+        name: body
+        widget: markdown
